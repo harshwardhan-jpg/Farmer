@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}Farmer Registration – Farmer2Buyer{% endblock %}
+{% block content %}
+<section class="py-5 bg-light-green">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="p-5 rounded bg-white shadow">
+          <h3 class="text-center text-dark-green mb-4"><span class="bi bi-farm me-2"></span>Farmer Registration</h3>
+          <p class="text-center small mb-4">Join thousands of Indian farmers selling directly to buyers.</p>
+          <form method="POST" style="max-width: 420px;">
+            {% csrf_token %}
+            <div class="row mb-3">
+              <div class="col-12">
+                <label class="form-label small text-dark-green">Full Name</label>
+                <input type="text" name="full_name" class="form-control form-control-lg" required>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-12 col-sm-6">
+                <label class="form-label small text-dark-green">Mobile</label>
+                <input type="tel" name="mobile" class="form-control form-control-lg" required>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label small text-dark-green">Email</label>
+                <input type="email" name="email" class="form-control form-control-lg" required>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-12">
+                <label class="form-label small text-dark-green">Password</label>
+                <input type="password" name="password" class="form-control form-control-lg" required>
+                <small class="text-muted">Minimum 8 characters</small>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-12">
+                <label class="form-label small text-dark-green">Village</label>
+                <input type="text" name="village" class="form-control form-control-lg" required>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-12 col-sm-6">
+                <label class="form-label small text-dark-green">District</label>
+                <input type="text" name="district" class="form-control form-control-lg" required>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label small text-dark-green">State</label>
+                <select name="state" class="form-select form-select-lg">
+                  <option selected>Select State</option>
+                  <option>Maharashtra</option>
+                  <option>Karnataka</option>
+                  <option>Punjab</option>
+                  <option>Andhra Pradesh</option>
+                  <option>Tamil Nadu</option>
+                  <option>Uttar Pradesh</option>
+                  <option>Gujarat</option>
+                  <option>Madhya Pradesh</option>
+                  <option>West Bengal</option>
+                  <option>Telangana</option>
+                </select>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-12">
+                <label class="form-label small text-dark-green">Farm Details</label>
+                <textarea name="farm_details" class="form-control form-control-lg" rows="3" placeholder="Describe your farm, crops and experience"></textarea>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-dark-green">Profile Photo</label>
+              <input type="file" name="profile_photo" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-dark-green w-100 py-3 px-4 fw-bold">Create Farmer Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% block title %}Products – Farmer2Buyer{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4">
+        <!-- Search and Filters -->
+        <div class="card bg-white shadow-sm mb-4">
+          <div class="card-body p-4">
+            <h5 class="text-dark-green mb-3">Filter Products</h5>
+            <form method="GET" action="{% url 'marketplace:product_list' %}" class="row g-3">
+              <div class="col-md-6">
+                <select name="category" class="form-select">
+                  <option value="">All Categories</option>
+                  {% for cat in categories %}
+                    <option value="{{ cat.slug }}">{{ cat.name }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="col-md-3">
+                <input type="number" name="min_price" class="form-control" placeholder="Min Price" value="{{ min_price|default:'' }}">
+              </div>
+              <div class="col-md-3">
+                <input type="number" name="max_price" class="form-control" placeholder="Max Price" value="{{ max_price|default:'' }}">
+              </div>
+              <div class="col-12">
+                <input type="text" name="location" class="form-control" placeholder="Location (village/district/state)" value="{{ location|default:'' }}">
+              </div>
+              <div class="col-12">
+                <select name="sort" class="form-select">
+                  <option value="-created_at" {% if sort == '-created_at' %}selected{% endif %}>Newest first</option>
+                  <option value="price" {% if sort == 'price' %}selected{% endif %}>Price: Low to High</option>
+                  <option value="-price" {% if sort == '-price' %}selected{% endif %}>Price: High to Low</option>
+                  <option value="name" {% if sort == 'name' %}selected{% endif %}>Name: A to Z</option>
+                </select>
+              </div>
+              <div class="col-12 mt-3">
+                <button type="submit" class="btn btn-dark-green w-100 py-2">Apply Filters</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <!-- Products Grid -->
+        <div class="row g-4">
+          {% for product in page_obj %}
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+              <div class="card-img-wrapper">
+                {% if product.primary_image %}
+                  <img src="{{ product.primary_image }}" alt="{{ product.name }}">
+                {% else %}
+                  <div class="d-flex align-items-center justify-content-center" style="height:180px;font-size:2.5rem;color:#4CAF50;"><span class="bi bi-basket"></span></div>
+                {% endif %}
+                <span class="product-badge">{{ product.unit }}</span>
+              </div>
+              <div class="card-body">
+                <span class="badge bg-light-green text-dark-green">{{ product.category.name }}</span>
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text small text-muted">{{ product.description|truncatewords:10 }}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <div class="price fw-bold">{{ product.price }}</div>
+                    <div class="small text-muted">{{ product.unit }}</div>
+                  </div>
+                  <div>
+                    <a href="#" class="btn btn-outline-sm px-3 py-1">View Details</a>
+                    <form action="{% url 'marketplace:cart_add' product.id %}" method="post" class="d-inline">
+                      {% csrf_token %}
+                      <input type="hidden" name="quantity" value="1">
+                      <button class="btn btn-sm-dark px-3 py-1" type="submit">Add to Cart</button>
+                    </form>
+                  </div>
+                </div>
+                <div class="small text-muted mt-2">
+                  <span class="bi bi-person-fill me-1"></span>{{ product.farmer.full_name }}
+                  <span class="bi bi-map-fill ms-1"></span> {{ product.location }}
+                </div>
+              </div>
+            </div>
+          </div>
+          {% empty %}
+          <div class="col-12 text-center py-5">
+            <h4 class="text-muted">No products found matching your criteria.</h4>
+            <p class="text-muted small">Try adjusting your filters or search term.</p>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <nav aria-label="Product pagination">
+          <ul class="pagination justify-content-center mt-4">
+            {% if page_obj.has_previous %}
+              <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+            {% else %}
+              <li class="page-item disabled"><span class="page-link">Previous</span></li>
+            {% endif %}
+            {% for num in page_obj.paginator.page_range %}
+              {% if page_obj.number == num %}
+                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+              {% elif num > page_obj.number|add:-2 and num < page_obj.number|add:2 %}
+                <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+              {% endif %}
+            {% endfor %}
+            {% if page_obj.has_next %}
+              <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+            {% else %}
+              <li class="page-item disabled"><span class="page-link">Next</span></li>
+            {% endif %}
+          </ul>
+        </nav>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+              <div class="col-12">
+                <input type="text" name="q" class="form-control" placeholder="Search products, crops, variety..." value="{{ q|default:'' }}">
+              </div>

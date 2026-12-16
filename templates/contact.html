@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Contact Us – Farmer2Buyer{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="section-header mb-5">
+      <h2>Contact Us</h2>
+      <p>We'd love to hear from you</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <form method="POST">
+          {% csrf_token %}
+          <h5 class="text-dark-green mb-3">Send a Message</h5>
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" name="full_name" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Mobile</label>
+            <input type="tel" name="mobile" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Subject</label>
+            <input type="text" name="subject" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea name="body" class="form-control" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-dark-green w-100">Send Message</button>
+        </form>
+      </div>
+      <div class="col-md-6">
+        <div class="card bg-light-green p-4 rounded shadow">
+          <h5 class="text-dark-green mb-3">Contact Details</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><span class="bi bi-geo-alt me-2"></span>Address: Farmer2Buyer, Bangalore, Karnataka, India</li>
+            <li class="mb-2"><span class="bi bi-phone me-2"></span>Phone: +91 80 4040 4040</li>
+            <li class="mb-2"><span class="bi bi-envelope me-2"></span>Email: support@farmer2buyer.in</li>
+            <li class="mb-2"><span class="bi bi-discord me-2"></span>Hours: 8:00 AM - 8:00 PM (IST)</li>
+          </ul>
+          <hr class="my-3">
+          <p class="small">Have a question about our platform, partnership opportunities, or technical support? Fill out the form above or use the details above.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

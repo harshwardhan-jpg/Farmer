@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Farmer2Buyer – Fresh Products, Fair Prices{% endblock %}</title>
+  <meta name="description" content="Farmer2Buyer – Direct agricultural marketplace connecting farmers and buyers without middlemen.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="{% static 'css/style.css' %}" rel="stylesheet">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+        <span class="bi bi-leaf me-2"></span><span>Farmer2Buyer</span>
+        <span class="tagline">From Farm to Buyer – No Middlemen, Fair Prices.</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About Us</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'product_list' %}active{% endif %}" href="{% url 'marketplace:product_list' %}">Products</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contact Us</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'cart' %}active{% endif %}" href="{% url 'marketplace:cart' %}">
+            <span class="bi bi-cart3 me-1"></span>Cart <span class="badge bg-orange">{{ request.user.buyer_profile.cart.item_count|default:0 }}</span>
+          </a></li>
+        </ul>
+        <ul class="navbar-nav mb-2 mb-lg-0">
+          {% if user.is_authenticated %}
+            {% if user.is_staff or user.is_superuser %}
+              <li class="nav-item"><a class="nav-link" href="{% url 'accounts:admin_dashboard' %}"><span class="bi bi-speedometer2 me-1"></span>Admin</a></li>
+            {% elif user.farmer_profile %}
+              <li class="nav-item"><a class="nav-link" href="{% url 'accounts:farmer_dashboard' %}"><span class="bi bi-patch-check me-1"></span>Farmer Dashboard</a></li>
+            {% elif user.buyer_profile %}
+              <li class="nav-item"><a class="nav-link" href="{% url 'accounts:buyer_dashboard' %}"><span class="bi bi-basket me-1"></span>Buyer Dashboard</a></li>
+            {% endif %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'messaging:inbox' %}"><span class="bi bi-chat me-1"></span>Messages</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'accounts:edit_profile' %}"><span class="bi bi-person me-1"></span>Profile</a></li>
+            <li class="nav-item"><a class="nav-link text-danger" href="{% url 'accounts:logout' %}"><span class="bi bi-box-arrow-right me-1"></span>Logout</a></li>
+          {% else %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'accounts:farmer_register' %}">Farmer Register</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'accounts:buyer_register' %}">Buyer Register</a></li>
+            <li class="nav-item"><a class="nav-link btn btn-dark-green px-3" href="{% url 'accounts:login' %}">Login</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    {% if messages %}
+      <div class="container mt-4">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5><span class="bi bi-leaf me-2"></span>Farmer2Buyer</h5>
+          <p class="small">From Farm to Buyer – No Middlemen, Fair Prices. Empowering Indian farmers with direct market access and fair prices.</p>
+          <div class="social mt-3">
+            <a href="#"><span class="bi bi-facebook"></span></a>
+            <a href="#"><span class="bi bi-twitter"></span></a>
+            <a href="#"><span class="bi bi-instagram"></span></a>
+            <a href="#"><span class="bi bi-whatsapp"></span></a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'marketplace:product_list' %}">All Products</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            {% if user.is_authenticated %}
+              <li><a href="{% url 'accounts:edit_profile' %}">My Profile</a></li>
+              <li><a href="{% url 'messaging:inbox' %}">Messages</a></li>
+            {% endif %}
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>Contact</h5>
+          <ul class="list-unstyled small">
+            <li><span class="bi bi-geo-alt me-2"></span>India – Connecting Villages to Cities</li>
+            <li><span class="bi bi-phone me-2"></span>+91 90000 00000</li>
+            <li><span class="bi bi-envelope me-2"></span>support@farmer2buyer.in</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4" style="border-color: rgba(255,255,255,0.15);">
+      <div class="text-center small">
+        &copy; {% now "Y" %} Farmer2Buyer. All rights reserved. Built for farmers, by farmers.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
